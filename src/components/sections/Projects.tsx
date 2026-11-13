@@ -30,11 +30,11 @@ import {
   Smartphone,
   Code,
   Shield,
-  X
+  X,
+  ArrowRight
 } from "lucide-react";
 import SectionTitle from "../ui/SectionTitle";
 import Button from "../ui/Button";
-import { useTheme } from "../../contexts/ThemeContext";
 
 // Map of icon names to their components
 const iconComponents = {
@@ -66,42 +66,46 @@ const iconComponents = {
   "external-link": ExternalLink,
 } as const;
 
-// Project modal styles - dynamically generated based on theme
-const getProjectModalStyles = (isDark: boolean) => `
+// Project modal styles - updated strictly per .agent/rules/design.md
+const getProjectModalStyles = () => `
   .project-modal {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: ${isDark ? "#C7CDD8" : "#1f2937"};
+    color: #A1A1A1;
     line-height: 1.6;
-    max-width: 800px;
+    max-width: 806px;
     margin: 0 auto;
-    padding: 1.5rem;
+    padding: 1.25rem;
   }
 
   .project-header {
     margin-bottom: 1.5rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid ${isDark ? "#1F2937" : "#e5e7eb"};
+    border-bottom: 1px dotted #272727;
   }
 
   .project-title {
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: ${isDark ? "#ffffff" : "#1f2937"};
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: #FFFFFF;
     margin: 0 0 0.5rem 0;
+    letter-spacing: -0.5px;
   }
 
   .project-tagline, .project-subtitle {
-    font-size: 1.1rem;
-    color: ${isDark ? "#3B82F6" : "#2563eb"};
+    font-family: 'Geist Mono', monospace;
+    font-size: 0.85rem;
+    color: #FB6B23;
     margin: 0;
-    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
   }
 
   .project-description {
-    font-size: 1rem;
-    color: ${isDark ? "#C7CDD8" : "#374151"};
+    font-size: 0.95rem;
+    color: #A1A1A1;
     margin-bottom: 1.5rem;
-    line-height: 1.7;
+    line-height: 1.65;
   }
 
   .project-section {
@@ -109,72 +113,81 @@ const getProjectModalStyles = (isDark: boolean) => `
   }
 
   .project-section h4 {
-    font-size: 1.15rem;
-    color: ${isDark ? "#ffffff" : "#1f2937"};
-    margin: 0 0 1rem 0;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 1.35rem;
+    color: #FFFFFF;
+    margin: 0 0 0.75rem 0;
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
 
   .project-section h4 .icon {
-    width: 1.2rem;
-    height: 1.2rem;
-    color: #3b82f6;
+    width: 1rem;
+    height: 1rem;
+    color: #FB6B23;
   }
 
   .project-section p {
-    color: ${isDark ? "#C7CDD8" : "#374151"};
+    color: #A1A1A1;
+    font-size: 0.9rem;
   }
 
   .tech-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.4rem;
     margin: 0.5rem 0;
   }
 
   .tech-tags span {
-    background-color: #3b82f6;
-    color: #ffffff;
-    padding: 0.25rem 0.75rem;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px dotted #272727;
+    color: #A1A1A1;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
   }
 
   .features-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
   }
 
   .feature-item {
     display: flex;
     gap: 0.75rem;
     align-items: flex-start;
+    padding: 0.75rem;
+    background-color: rgba(23, 23, 23, 0.42);
+    border: 1px dotted #272727;
   }
 
   .feature-item .icon {
-    width: 1.25rem;
-    height: 1.25rem;
-    color: #3b82f6;
+    width: 1rem;
+    height: 1rem;
+    color: #FB6B23;
     margin-top: 0.2rem;
     flex-shrink: 0;
   }
 
   .feature-item h5 {
+    font-family: 'Inter', sans-serif;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 0.875rem;
     margin: 0 0 0.25rem 0;
-    color: ${isDark ? "#ffffff" : "#1f2937"};
+    color: #FFFFFF;
   }
 
   .feature-item p {
     margin: 0;
-    font-size: 0.85rem;
-    line-height: 1.4;
-    color: ${isDark ? "#94A3B8" : "#4b5563"};
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #A1A1A1;
   }
 `;
 
@@ -398,14 +411,13 @@ const projectsData: Project[] = [
 ];
 
 const Projects = () => {
-  const { theme } = useTheme();
   const styleRef = useRef<HTMLStyleElement | null>(null);
   const iconElementsRef = useRef<Element[]>([]);
   const [openModal, setOpenModal] = useState<string | null>(null);
 
   useEffect(() => {
     const styleElement = document.createElement("style");
-    styleElement.textContent = getProjectModalStyles(theme === "dark");
+    styleElement.textContent = getProjectModalStyles();
     document.head.appendChild(styleElement);
     styleRef.current = styleElement;
 
@@ -441,7 +453,7 @@ const Projects = () => {
         document.head.removeChild(styleRef.current);
       }
     };
-  }, [theme, openModal]);
+  }, [openModal]);
 
   useEffect(() => {
     if (openModal) {
@@ -460,176 +472,167 @@ const Projects = () => {
   });
 
   return (
-    <section id="projects" className="py-16 bg-[#050505] text-white">
-      <div className="max-w-6xl pl-[40px] pr-6 md:pr-12">
-        
-        {/* Section Title */}
-        <SectionTitle subtitle="Showcasing my technical projects and applications">
-          Projects
-        </SectionTitle>
+    <section id="projects" className="py-8 sm:py-9 border-b border-dotted border-hairline w-full">
+      <SectionTitle subtitle="Selected engineering projects and production systems">
+        Featured Projects
+      </SectionTitle>
 
-        {/* Projects Responsive Grid: 3 cols desktop, 2 cols tablet, 1 col mobile */}
-        <motion.div
-          ref={ref}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8"
-          initial="hidden"
-          animate={inView ? "visible" : "hidden"}
-          variants={{
-            hidden: { opacity: 0 },
-            visible: {
-              opacity: 1,
-              transition: {
-                staggerChildren: 0.15
-              }
+      {/* Projects Responsive Grid: 2 cols on tablet/desktop */}
+      <motion.div
+        ref={ref}
+        className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+        initial="hidden"
+        animate={inView ? "visible" : "hidden"}
+        variants={{
+          hidden: { opacity: 0 },
+          visible: {
+            opacity: 1,
+            transition: {
+              staggerChildren: 0.1
             }
-          }}
-        >
-          {projectsData.map((project) => (
-            <motion.div
-              key={project.id}
-              variants={{
-                hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.4 } }
-              }}
-              className="bg-[#111827] border border-[#1F2937] rounded-[16px] p-6 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3B82F6] hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] flex flex-col justify-between cursor-pointer group"
-              onClick={() => setOpenModal(project.id)}
-            >
-              <div>
-                {/* Top Row: Title & GitHub Icon Link */}
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <h3 className="text-xl font-bold text-white tracking-tight group-hover:text-white transition-colors">
-                    {project.title}
-                  </h3>
-
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="p-2 rounded-[8px] bg-[#050505] border border-[#1F2937] text-[#94A3B8] hover:text-[#3B82F6] hover:border-[#3B82F6] transition-colors shrink-0"
-                      title="View GitHub Repository"
-                    >
-                      <Github size={18} />
-                    </a>
-                  )}
-                </div>
-
-                {/* Description Clamped for Equal Height */}
-                <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed mb-6 line-clamp-3">
-                  {project.description}
-                </p>
-              </div>
-
-              {/* Bottom: Tech Tags (Blue Pills) & Action Buttons */}
-              <div>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="bg-[#3B82F6] text-white text-[11px] font-semibold px-2.5 py-1 rounded-[8px]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Horizontal Action Links */}
-                <div className="flex items-center gap-2 pt-3 border-t border-[#1F2937]/80" onClick={(e) => e.stopPropagation()}>
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-[#050505] border border-[#1F2937] text-[#C7CDD8] hover:text-white hover:border-[#3B82F6] text-xs font-medium transition-all"
-                    >
-                      <Github size={14} className="text-[#94A3B8]" />
-                      <span>Code</span>
-                    </a>
-                  )}
-
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-[#3B82F6] text-white hover:bg-[#60A5FA] text-xs font-semibold transition-all"
-                    >
-                      <ExternalLink size={14} />
-                      <span>Live Demo</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Modal for detailed project breakdown */}
-        {openModal && createPortal(
-          <div
-            className="fixed inset-0 z-[45] flex items-start justify-center bg-black/80 backdrop-blur-md pt-[85px] px-4 pb-4 md:pl-[250px]"
-            onClick={() => setOpenModal(null)}
+          }
+        }}
+      >
+        {projectsData.map((project) => (
+          <motion.div
+            key={project.id}
+            variants={{
+              hidden: { opacity: 0, y: 15 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.4 } }
+            }}
+            className="surface-card p-5 group transition-colors hover:border-[#737373] flex flex-col justify-between cursor-pointer"
+            onClick={() => setOpenModal(project.id)}
           >
-            <div
-              className="bg-[#111827] border border-[#1F2937] text-white rounded-[16px] shadow-2xl max-w-2xl w-full p-8 relative overflow-y-auto max-h-[calc(100vh-105px)]"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                className="absolute top-4 right-4 text-[#94A3B8] hover:text-white p-2 rounded-[10px] hover:bg-[#1F2937] transition-colors"
-                onClick={() => setOpenModal(null)}
-                aria-label="Close Modal"
-              >
-                <X size={20} />
-              </button>
+            <div>
+              {/* Top Row: Title & GitHub Link */}
+              <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-dotted border-hairline mb-3">
+                <h3 className="font-sans text-[16px] sm:text-[17px] font-bold text-white group-hover:text-orangeHover transition-colors leading-snug">
+                  {project.title}
+                </h3>
 
-              {(() => {
-                const project = projectsData.find((p) => p.id === openModal);
-                if (!project) return null;
-                return (
-                  <div>
-                    {project.details ? (
-                      <div
-                        className="prose prose-invert max-w-none"
-                        dangerouslySetInnerHTML={{ __html: project.details }}
-                      />
-                    ) : (
-                      <div>
-                        <h2 className="text-2xl font-bold mb-3 text-white">
-                          {project.title}
-                        </h2>
-                        <p className="text-sm text-[#C7CDD8] mb-4">{project.description}</p>
-                        <div className="flex flex-wrap gap-2 mb-6">
-                          {project.tech.map((tech) => (
-                            <span key={tech} className="bg-[#3B82F6] text-white text-xs px-2.5 py-1 rounded-[8px]">
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })()}
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="p-1 text-muted hover:text-white transition-colors shrink-0"
+                    title="View GitHub Repository"
+                  >
+                    <Github size={15} />
+                  </a>
+                )}
+              </div>
+
+              {/* Description */}
+              <p className="font-sans text-[13px] text-body leading-[1.6] mb-4 line-clamp-3">
+                {project.description}
+              </p>
             </div>
-          </div>,
-          document.body
-        )}
 
-        {/* View All GitHub Link */}
-        <div className="text-center mt-12">
-          <Button
-            href="https://github.com/Akshaypatil021"
-            external
-            variant="secondary"
-            className="rounded-[12px] bg-[#111827] border border-[#1F2937] text-white hover:border-[#3B82F6] hover:text-[#3B82F6] px-6 py-2.5 text-sm font-medium inline-flex items-center gap-2"
+            {/* Bottom: Tech Badges in Geist Mono & Action Links */}
+            <div>
+              <div className="flex flex-wrap gap-1.5 mb-4">
+                {project.tech.map((tech) => (
+                  <span
+                    key={tech}
+                    className="font-mono text-[9px] tracking-code-loose uppercase text-body bg-white/[0.02] border border-dotted border-hairline px-2 py-0.5 rounded-none"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              {/* Action Links */}
+              <div className="flex items-center gap-2 pt-3 border-t border-dotted border-hairline" onClick={(e) => e.stopPropagation()}>
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono tracking-code-loose uppercase text-body border border-dotted border-hairline hover:text-white transition-colors bg-white/[0.02]"
+                  >
+                    <Github size={12} />
+                    <span>CODE</span>
+                  </a>
+                )}
+
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono tracking-code-loose uppercase text-canvas bg-white font-semibold hover:bg-neutral-1 transition-colors"
+                  >
+                    <ExternalLink size={12} />
+                    <span>DEMO</span>
+                  </a>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setOpenModal(project.id)}
+                  className="ml-auto inline-flex items-center gap-1 text-[11px] font-mono tracking-code-loose uppercase text-muted hover:text-orangeHover transition-colors"
+                >
+                  <span>DETAILS</span>
+                  <ArrowRight size={11} />
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </motion.div>
+
+      {/* Modal for detailed project breakdown - styled per design.md */}
+      {openModal && createPortal(
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4"
+          onClick={() => setOpenModal(null)}
+        >
+          <div
+            className="bg-canvas border border-dotted border-hairline text-white shadow-2xl max-w-2xl w-full p-6 sm:p-8 relative overflow-y-auto max-h-[90vh]"
+            onClick={(e) => e.stopPropagation()}
           >
-            <Github size={18} />
-            <span>See More on GitHub</span>
-          </Button>
-        </div>
+            <button
+              className="absolute top-4 right-4 text-muted hover:text-white p-1.5 border border-dotted border-hairline hover:border-[#737373] transition-colors"
+              onClick={() => setOpenModal(null)}
+              aria-label="Close Modal"
+            >
+              <X size={16} />
+            </button>
 
-      </div>
+            {(() => {
+              const project = projectsData.find((p) => p.id === openModal);
+              if (!project) return null;
+              return (
+                <div>
+                  {project.details ? (
+                    <div
+                      className="prose prose-invert max-w-none text-body"
+                      dangerouslySetInnerHTML={{ __html: project.details }}
+                    />
+                  ) : (
+                    <div>
+                      <h2 className="font-display text-2xl font-normal mb-2 text-white">
+                        {project.title}
+                      </h2>
+                      <p className="font-sans text-sm text-body mb-4">{project.description}</p>
+                      <div className="flex flex-wrap gap-1.5 mb-6">
+                        {project.tech.map((tech) => (
+                          <span key={tech} className="font-mono text-[10px] text-body uppercase border border-dotted border-hairline px-2 py-0.5">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
+          </div>
+        </div>,
+        document.body
+      )}
     </section>
   );
 };

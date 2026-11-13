@@ -7,45 +7,52 @@ interface Accomplishment {
   id: string;
   title: string;
   description: string;
-  icon: React.ReactNode;
+  badge: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
 }
 
 const accomplishmentsData: Accomplishment[] = [
   {
     id: 'leetcode',
-    title: '200+ DSA Problems',
-    description: 'Solved over 150 coding challenges on LeetCode, demonstrating strong problem-solving and algorithmic skills. Solving more on Gfg and Codeforces.',
-    icon: <Code size={22} className="text-[#3B82F6]" />,
+    title: '200+ Algorithmic Problems Solved',
+    description: 'Solved over 150 challenges on LeetCode with continuous practice on GeeksforGeeks & Codeforces. Focused on dynamic programming, graphs, and system complexity.',
+    badge: 'LEETCODE // DSA',
+    icon: Code,
   },
   {
     id: 'hackathon',
-    title: 'GIT Belgaon Hackathon 2025',
-    description: 'GIT Belagavi Hackathon 2025 – built innovative solutions under time constraints, including developing the FairHire AI resume screening model.',
-    icon: <Zap size={22} className="text-[#3B82F6]" />,
+    title: 'GIT Belagavi Hackathon 2025',
+    description: 'Built FairHire AI candidate screening model under 36-hour time constraints, removing human bias and parsing dynamic skill extractions.',
+    badge: 'HACKATHON // AI',
+    icon: Zap,
   },
   {
     id: 'dsa',
-    title: 'DSA Contest Participant',
-    description: 'Regularly practice Data Structures and Algorithms on LeetCode using Java. Participated in coding contests and continuously work on improving contest rating, problem-solving speed, and algorithmic thinking.',
-    icon: <Award size={22} className="text-[#3B82F6]" />,
+    title: 'Competitive Contest Participant',
+    description: 'Regularly participate in timed programming contests using Java and Python to benchmark algorithmic agility, problem comprehension, and speed.',
+    badge: 'CONTESTS // RATINGS',
+    icon: Award,
   },
   {
     id: 'team-leader',
-    title: 'Team Leader in College Projects',
-    description: 'Led various college-level project teams and actively participated in events, showcasing leadership and collaboration skills.',
-    icon: <Users size={22} className="text-[#3B82F6]" />,
+    title: 'Lead Architect in College Projects',
+    description: 'Led technical modules and coordinated deployment workflows across academic software development teams with strict version control.',
+    badge: 'LEADERSHIP // ACADEMICS',
+    icon: Users,
   },
   {
     id: 'open-source',
     title: 'Open Source Contributions',
-    description: 'Contributed to open-source projects on GitHub by fixing bugs, improving documentation, and enhancing small features. Actively collaborate on personal and community-driven projects.',
-    icon: <GitBranch size={22} className="text-[#3B82F6]" />,
+    description: 'Active contributor to developer tools, documentation refinements, and repository quality across GitHub repositories.',
+    badge: 'GITHUB // OPEN-SOURCE',
+    icon: GitBranch,
   },
   {
     id: 'github-stats',
-    title: 'GitHub Stats: Active Contributor',
-    description: 'Maintains multiple public repositories on GitHub with consistent recent contributions, showcasing hands-on project work, repository quality, and active development.',
-    icon: <Star size={22} className="text-[#3B82F6]" />,
+    title: 'Consistent GitHub Activity',
+    description: 'Maintain multiple production-grade public repositories with reproducible setup instructions, Docker containers, and clean Git commits.',
+    badge: 'COMMITS // PUBLIC WORK',
+    icon: Star,
   },
 ];
 
@@ -56,55 +63,56 @@ const Accomplishments = () => {
   });
 
   return (
-    <section id="accomplishments" className="py-16 bg-[#050505] text-white">
-      <div className="max-w-6xl pl-[40px] pr-6 md:pr-12">
-        
-        {/* Section Header */}
-        <SectionTitle subtitle="Key achievements and recognition in my development journey">
-          Accomplishments
-        </SectionTitle>
+    <section id="accomplishments" className="py-8 sm:py-9 border-b border-dotted border-hairline w-full">
+      <SectionTitle subtitle="Milestones, hackathons, and algorithmic achievements">
+        Accomplishments &amp; Stats
+      </SectionTitle>
 
-        {/* Responsive 3-Column Grid */}
-        <motion.div
-          ref={ref}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8"
-          initial="hidden"
-          animate={inView ? "visible" : "hidden"}
-          variants={{
-            hidden: { opacity: 0 },
-            visible: {
-              opacity: 1,
-              transition: { staggerChildren: 0.12 }
-            }
-          }}
-        >
-          {accomplishmentsData.map((item) => (
+      <motion.div
+        ref={ref}
+        className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+        initial="hidden"
+        animate={inView ? "visible" : "hidden"}
+        variants={{
+          hidden: { opacity: 0 },
+          visible: {
+            opacity: 1,
+            transition: { staggerChildren: 0.08 }
+          }
+        }}
+      >
+        {accomplishmentsData.map((item) => {
+          const Icon = item.icon;
+          return (
             <motion.div
               key={item.id}
               variants={{
                 hidden: { opacity: 0, y: 15 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.4 } }
+                visible: { opacity: 1, y: 0, transition: { duration: 0.35 } }
               }}
-              className="bg-[#111827] border border-[#1F2937] rounded-[16px] p-6 text-center transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3B82F6] hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] flex flex-col items-center group"
+              className="surface-card p-5 group transition-colors hover:border-[#737373] flex flex-col justify-between"
             >
-              {/* Icon Container */}
-              <div className="w-12 h-12 rounded-[12px] bg-[#3B82F6]/10 border border-[#3B82F6]/20 flex items-center justify-center text-[#3B82F6] mb-4 shrink-0 group-hover:scale-110 transition-transform">
-                {item.icon}
+              <div>
+                {/* Header row with badge & icon */}
+                <div className="flex items-center justify-between pb-3 border-b border-dotted border-hairline mb-3">
+                  <span className="font-mono text-[9px] tracking-code-loose uppercase text-muted">
+                    {item.badge}
+                  </span>
+                  <Icon size={14} className="text-muted group-hover:text-orangeHover transition-colors" />
+                </div>
+
+                <h3 className="font-sans text-[15px] font-bold text-white group-hover:text-orangeHover transition-colors mb-2 leading-snug">
+                  {item.title}
+                </h3>
+
+                <p className="font-sans text-[13px] text-body leading-[1.6]">
+                  {item.description}
+                </p>
               </div>
-
-              {/* Title & Description */}
-              <h3 className="text-xl font-bold text-white tracking-tight mb-2.5">
-                {item.title}
-              </h3>
-
-              <p className="text-xs sm:text-sm text-[#C7CDD8] leading-relaxed">
-                {item.description}
-              </p>
             </motion.div>
-          ))}
-        </motion.div>
-
-      </div>
+          );
+        })}
+      </motion.div>
     </section>
   );
 };

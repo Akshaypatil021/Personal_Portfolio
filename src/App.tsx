@@ -1,34 +1,39 @@
 import { useEffect } from 'react';
-import { ThemeProvider } from './contexts/ThemeContext';
 import Layout from './components/layout/Layout';
 import Hero from './components/sections/Hero';
-import About from './components/sections/About';
-import Education from './components/sections/Education';
-import Experience from './components/sections/Experience';
-import Skills from './components/sections/Skills';
-import Projects from './components/sections/Projects';
-import Accomplishments from './components/sections/Accomplishments';
 import Contact from './components/sections/Contact';
+import About from './components/sections/About';
+import Projects from './components/sections/Projects';
+import Experience from './components/sections/Experience';
+import GitHubActivity from './components/sections/GitHubActivity';
+import Education from './components/sections/Education';
+import Skills from './components/sections/Skills';
+import Accomplishments from './components/sections/Accomplishments';
+import StartConversation from './components/sections/StartConversation';
 
 function App() {
   useEffect(() => {
-    // Update page title
-    document.title = "Akshay Patil | Backend & DevOps Developer";
+    document.title = "Akshay Patil | Full-Stack & Backend Software Engineer";
   }, []);
 
   return (
-    <ThemeProvider>
-      <Layout>
-        <Hero />
-        <About />
-        <Education />
-        <Experience />
-        <Skills />
-        <Projects />
-        <Accomplishments />
-        <Contact />
-      </Layout>
-    </ThemeProvider>
+    <Layout>
+      {/* 1. Header & Hero Flow */}
+      <Hero />
+      <Contact />
+      <About />
+
+      {/* 2. Portfolio Showcase */}
+      <Projects />
+      <Experience />
+      <GitHubActivity />
+      <Education />
+      <Skills />
+      <Accomplishments />
+
+      {/* 3. Final Closing Section matching screenshot */}
+      <StartConversation />
+    </Layout>
   );
 }
 
