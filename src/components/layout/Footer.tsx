@@ -1,46 +1,17 @@
-import { Github, Linkedin, Code } from 'lucide-react';
-
 const Footer = () => {
   return (
-    <footer className="bg-[#0A0A14] border-t border-white/10 py-10 transition-colors duration-300 relative z-20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="mb-6 md:mb-0">
-            <p className="text-sm text-slate-500 tracking-wider">
-              © {new Date().getFullYear()} Akshay Patil. All rights reserved.
-            </p>
-          </div>
-          
-          <div className="flex items-center space-x-6">
-            <a
-              href="https://github.com/Akshaypatil021"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-white transition-colors"
-              aria-label="GitHub"
-            >
-              <Github size={20} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/akshay-patil-305a23242/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-white transition-colors"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={20} />
-            </a>
-            <a
-              href="https://leetcode.com/u/akshay_patil021/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-white transition-colors"
-              aria-label="LeetCode"
-            >
-              <Code size={20} />
-            </a>
-          </div>
-        </div>
+    <footer className="w-full bg-canvas border-t border-dotted border-hairline py-12 text-center select-none font-sans">
+      <div className="w-full max-w-[798px] mx-auto border-l border-r border-dotted border-hairline px-4 sm:px-6 flex flex-col items-center justify-center space-y-2">
+        {/* Designed & Developed by Akshay Patil ✌️ */}
+        <p className="text-[13px] sm:text-[14px] text-muted flex items-center justify-center gap-1">
+          <span>Designed &amp; Developed by</span>
+          <span className="text-white font-medium">Akshay Patil</span>
+        </p>
+
+        {/* © 2026 All rights reserved. */}
+        <p className="font-mono text-[11px] sm:text-[12px] text-muted/70 tracking-code-loose">
+          © {new Date().getFullYear()} All rights reserved.
+        </p>
       </div>
     </footer>
   );
