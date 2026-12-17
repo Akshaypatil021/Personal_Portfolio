@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://akshaypatildev.netlify.app/sitemap.xml
